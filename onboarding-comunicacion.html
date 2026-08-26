@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómo comunicamos en RealUp · Onboarding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dark:#01213D;
+    --lapis:#204A7C;
+    --lake:#628DBF;
+    --seasalt:#F9F9F9;
+    --tiffany:#9CF0E2;
+    --pistachio:#B0F87D;
+    --tangerine:#FFAF8D;
+    --pink:#FF8ED2;
+
+    --bg: var(--dark);
+    --bg-alt:#0B2C4E;
+    --text: var(--seasalt);
+    --text-dim: rgba(249,249,249,0.66);
+    --ink: var(--dark);
+    --ink-dim: rgba(1,33,61,0.64);
+    --line: rgba(249,249,249,0.14);
+    --radius: 22px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Onest', system-ui, sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Schibsted Grotesk', 'Onest', sans-serif;
+    font-weight:800;
+    letter-spacing:0;
+    margin:0;
+  }
+  p{margin:0;}
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 28px;
+    position:relative;
+  }
+  a{color:inherit;}
+
+  /* ---------- nav dots ---------- */
+  .navdots{
+    position:fixed;
+    right:26px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    z-index:50;
+  }
+  .navdots button{
+    width:9px;height:9px;
+    border-radius:50%;
+    border:1px solid rgba(249,249,249,0.35);
+    background:transparent;
+    cursor:pointer;
+    padding:0;
+    transition:background .25s, border-color .25s, transform .25s;
+  }
+  .navdots button.active{
+    background:var(--pink);
+    border-color:var(--pink);
+    transform:scale(1.3);
+  }
+  @media (max-width:880px){ .navdots{display:none;} }
+
+  /* ---------- decorative frame (from RealUp cover motif) ---------- */
+  .frame{
+    position:absolute;
+    border:1.5px solid rgba(249,249,249,0.14);
+    pointer-events:none;
+  }
+  .frame-tr{
+    top:60px; right:-120px;
+    width:420px; height:300px;
+    border-radius:70px 0 0 0;
+    border-right:none; border-top:none;
+  }
+  .frame-bl{
+    bottom:-140px; left:-160px;
+    width:360px; height:280px;
+    border-radius:0 0 0 70px;
+    border-left:none; border-bottom:none;
+  }
+  @media (max-width:700px){ .frame{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:120px 28px 80px;
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg, var(--dark) 55%, var(--lapis) 140%);
+  }
+  .eyebrow{
+    display:inline-flex;
+    width:fit-content;
+    background:var(--pink);
+    color:var(--dark);
+    font-family:'Onest', sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    padding:8px 16px;
+    border-radius:999px;
+  }
+  .hero h1{
+    font-size:clamp(34px, 5.4vw, 60px);
+    line-height:1.08;
+    margin-top:24px;
+    max-width:800px;
+    color:var(--seasalt);
+  }
+  .hero .sub{
+    margin-top:22px;
+    font-size:18px;
+    color:var(--text-dim);
+    max-width:540px;
+  }
+  .hero .cta{
+    margin-top:38px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    width:fit-content;
+    background:var(--pink);
+    color:var(--dark);
+    font-weight:700;
+    padding:14px 24px;
+    border-radius:999px;
+    text-decoration:none;
+    font-size:15px;
+    transition:gap .2s, filter .2s;
+  }
+  .hero .cta:hover{gap:16px; filter:brightness(1.06);}
+
+  .flowlabel{
+    font-family:'Onest', sans-serif;
+    font-size:12px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:var(--text-dim);
+    margin-bottom:12px;
+  }
+  .flowbar{
+    display:flex;
+    align-items:stretch;
+    gap:6px;
+    margin-top:56px;
+    max-width:640px;
+  }
+  .flowbar .seg{
+    flex:1;
+    padding:12px 6px;
+    text-align:center;
+    border-radius:8px;
+    font-family:'Onest', sans-serif;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.03em;
+  }
+  .seg.inputs{background:var(--lake); color:var(--seasalt);}
+  .seg.outputs{background:var(--lapis); color:var(--seasalt);}
+  .seg.insights{background:var(--tangerine); color:var(--dark);}
+  .seg.decisions{background:var(--pink); color:var(--dark);}
+
+  /* ---------- generic station ---------- */
+  .station{
+    position:relative;
+    padding:120px 0 100px;
+    border-top:1px solid var(--line);
+    overflow:hidden;
+  }
+  .station.alt{background:var(--bg-alt);}
+  .stationnum{
+    position:absolute;
+    top:60px;
+    right:28px;
+    font-family:'Schibsted Grotesk', sans-serif;
+    font-size:120px;
+    font-weight:800;
+    color:rgba(249,249,249,0.045);
+    line-height:1;
+    user-select:none;
+  }
+  @media (max-width:700px){ .stationnum{font-size:70px; top:40px;} }
+  .kicker{
+    display:inline-flex;
+    background:var(--pink);
+    color:var(--dark);
+    font-family:'Onest', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    padding:6px 14px;
+    border-radius:999px;
+  }
+  .station h2{
+    font-size:clamp(26px, 3.4vw, 38px);
+    margin-top:14px;
+    max-width:640px;
+    color:var(--seasalt);
+  }
+  .station .intro{
+    margin-top:16px;
+    font-size:16.5px;
+    color:var(--text-dim);
+    max-width:600px;
+  }
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+
+  /* ---------- cards (Seasalt, per brand's light-card-on-dark pattern) ---------- */
+  .cardgrid{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  @media (max-width:760px){ .cardgrid{grid-template-columns:1fr;} }
+  .card{
+    background:var(--seasalt);
+    border-radius:var(--radius);
+    padding:24px;
+    color:var(--ink);
+  }
+  .card .tag{
+    font-family:'Onest', sans-serif;
+    font-size:11.5px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--lapis);
+  }
+  .card h3{
+    font-family:'Schibsted Grotesk', sans-serif;
+    font-weight:700;
+    font-size:17px;
+    margin-top:10px;
+    color:var(--ink);
+  }
+  .card p{
+    margin-top:10px;
+    font-size:14.5px;
+    color:var(--ink-dim);
+  }
+  .callout{
+    margin-top:24px;
+    background:rgba(156,240,226,0.12);
+    border:1px solid rgba(156,240,226,0.35);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    font-size:15px;
+    color:var(--text);
+  }
+  .callout .lbl{
+    font-family:'Onest', sans-serif;
+    font-size:11.5px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--tiffany);
+    display:block;
+    margin-bottom:8px;
+  }
+  .rulebox{
+    margin-top:16px;
+    background:rgba(176,248,125,0.10);
+    border:1px solid rgba(176,248,125,0.32);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    font-size:15px;
+    color:var(--text);
+  }
+  .rulebox .lbl{
+    font-family:'Onest', sans-serif;
+    font-size:11.5px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--pistachio);
+    display:block;
+    margin-bottom:8px;
+  }
+
+  /* ---------- quiz (Seasalt card, matches Welcome pattern) ---------- */
+  .quiz{
+    margin-top:40px;
+    background:var(--seasalt);
+    border-radius:28px;
+    padding:36px;
+    color:var(--ink);
+  }
+  @media (max-width:600px){ .quiz{padding:24px 20px;} }
+  .quiz-progress{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:26px;
+  }
+  .quiz-progress .track{
+    flex:1;
+    height:5px;
+    background:rgba(1,33,61,0.1);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .quiz-progress .fill{
+    height:100%;
+    background:var(--pink);
+    border-radius:4px;
+    transition:width .35s ease;
+  }
+  .quiz-progress .count{
+    font-family:'Onest', sans-serif;
+    font-weight:600;
+    font-size:12px;
+    color:var(--ink-dim);
+    white-space:nowrap;
+  }
+  .q-text{
+    font-size:20px;
+    font-weight:700;
+    font-family:'Schibsted Grotesk', sans-serif;
+    max-width:520px;
+    color:var(--ink);
+  }
+  .q-options{
+    margin-top:22px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .q-option{
+    text-align:left;
+    background:#ffffff;
+    border:1.5px solid rgba(1,33,61,0.12);
+    color:var(--ink);
+    padding:16px 18px;
+    border-radius:12px;
+    font-size:15px;
+    cursor:pointer;
+    transition:border-color .2s, background .2s, transform .15s;
+    font-family:'Onest', sans-serif;
+  }
+  .q-option:hover{
+    border-color:var(--tiffany);
+    background:rgba(156,240,226,0.14);
+    transform:translateX(3px);
+  }
+  .q-option:focus-visible{
+    outline:2px solid var(--lapis);
+    outline-offset:2px;
+  }
+  .result{display:none;}
+  .result.show{display:block;}
+  .result .tag{
+    display:inline-flex;
+    background:var(--pink);
+    color:var(--dark);
+    font-family:'Onest', sans-serif;
+    font-weight:700;
+    font-size:12px;
+    padding:5px 12px;
+    border-radius:999px;
+  }
+  .result h3{
+    font-family:'Schibsted Grotesk', sans-serif;
+    font-size:25px;
+    margin-top:12px;
+    color:var(--ink);
+  }
+  .result p{
+    margin-top:12px;
+    color:var(--ink-dim);
+    font-size:15px;
+    max-width:520px;
+  }
+  .result .challenge{
+    margin-top:18px;
+    padding:16px 18px;
+    background:rgba(255,175,141,0.18);
+    border:1px solid rgba(255,175,141,0.45);
+    border-radius:12px;
+    font-size:14.5px;
+    color:var(--ink);
+  }
+  .result .challenge b{color:#a34e1c;}
+  .retry{
+    margin-top:22px;
+    background:none;
+    border:1.5px solid rgba(1,33,61,0.2);
+    color:var(--ink-dim);
+    padding:10px 18px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    font-family:'Onest', sans-serif;
+  }
+  .retry:hover{border-color:var(--ink); color:var(--ink);}
+
+  /* ---------- flow diagram (station 3) ---------- */
+  .flowdiagram{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+  }
+  @media (max-width:760px){ .flowdiagram{grid-template-columns:1fr;} }
+  .flowstage{
+    border-radius:18px;
+    padding:18px 16px;
+    background:var(--stage-bg);
+    color:var(--stage-text);
+  }
+  .flowstage .name{
+    font-family:'Onest', sans-serif;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    font-weight:700;
+    opacity:0.85;
+  }
+  .flowstage p{
+    margin-top:8px;
+    font-size:14px;
+  }
+  .trackwrap{margin-top:44px;}
+  .trackwrap .tracktitle{
+    font-family:'Onest', sans-serif;
+    font-size:12.5px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--text-dim);
+    margin-bottom:14px;
+  }
+
+  .compare{
+    margin-top:46px;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:18px;
+  }
+  @media (max-width:700px){ .compare{grid-template-columns:1fr; text-align:center;} .compare .arrow{transform:rotate(90deg);} }
+  .compare .box{
+    border-radius:var(--radius);
+    padding:22px;
+  }
+  .compare .box.junior{
+    background:rgba(249,249,249,0.06);
+    border:1px solid var(--line);
+  }
+  .compare .box.senior{
+    background:rgba(255,142,210,0.12);
+    border:1px solid rgba(255,142,210,0.4);
+  }
+  .compare .box .lbl{
+    font-family:'Onest', sans-serif;
+    font-size:11.5px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--text-dim);
+  }
+  .compare .box h4{
+    font-family:'Schibsted Grotesk', sans-serif;
+    font-size:17px;
+    margin-top:6px;
+    color:var(--seasalt);
+  }
+  .compare .box.senior .lbl{color:var(--pink);}
+  .compare .arrow{
+    font-size:26px;
+    color:var(--tiffany);
+  }
+
+  /* ---------- definitions row (station 02) ---------- */
+  .defrow{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  @media (max-width:700px){ .defrow{grid-template-columns:1fr;} }
+  .defcard{
+    background:var(--seasalt);
+    border-radius:var(--radius);
+    padding:26px;
+    color:var(--ink);
+  }
+  .defcard.af{border-left:5px solid var(--pink);}
+  .defcard.al{border-left:5px solid var(--lake);}
+  .defcard .deflabel{
+    font-family:'Schibsted Grotesk', sans-serif;
+    font-weight:800;
+    font-size:19px;
+    display:block;
+  }
+  .defcard p{
+    margin-top:10px;
+    font-size:14.5px;
+    color:var(--ink-dim);
+  }
+  .subhead{
+    margin-top:44px;
+    font-family:'Onest', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--text-dim);
+  }
+  .leadin{
+    margin-top:14px;
+    font-size:15.5px;
+    color:var(--text-dim);
+    max-width:600px;
+  }
+  .bridge{
+    margin-top:30px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Onest', sans-serif;
+    font-size:14px;
+    font-weight:700;
+    color:var(--tiffany);
+    text-decoration:none;
+  }
+  .bridge:hover{gap:14px;}
+
+  /* ---------- big idea connector (station 03) ---------- */
+  .bigidea{
+    margin-top:32px;
+    background:rgba(255,142,210,0.10);
+    border:1px solid rgba(255,142,210,0.35);
+    border-radius:var(--radius);
+    padding:26px 28px;
+  }
+  .bigidea .lbl{
+    font-family:'Onest', sans-serif;
+    font-weight:700;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--pink);
+    display:block;
+    margin-bottom:10px;
+  }
+  .bigidea p{
+    font-size:15.5px;
+    color:var(--text);
+    max-width:640px;
+  }
+  .connectrow{margin-top:22px;}
+  .connectlabel{
+    font-family:'Onest', sans-serif;
+    font-weight:600;
+    font-size:12.5px;
+    color:var(--text-dim);
+    margin-bottom:8px;
+  }
+  .flowbar.mini{max-width:100%; margin-top:0;}
+  .flowbar.mini .seg{
+    font-size:10px;
+    padding:10px 4px;
+  }
+  .seg.dim{opacity:0.22;}
+
+  /* ---------- síntesis before/after ---------- */
+  .beforeafter{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  @media (max-width:700px){ .beforeafter{grid-template-columns:1fr;} }
+  .ba-box{
+    border-radius:var(--radius);
+    padding:22px;
+    font-size:14.5px;
+  }
+  .ba-box.before{
+    background:rgba(249,249,249,0.05);
+    border:1px solid var(--line);
+    color:var(--text-dim);
+  }
+  .ba-box.after{
+    background:var(--seasalt);
+    color:var(--ink);
+    border-left:5px solid var(--pistachio);
+  }
+  .ba-box .lbl{
+    font-family:'Onest', sans-serif;
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    display:block;
+    margin-bottom:10px;
+  }
+  .ba-box.before .lbl{color:rgba(249,249,249,0.45);}
+  .ba-box.after .lbl{color:#5a8f1f;}
+  .formula{
+    margin-top:26px;
+    font-family:'Onest', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    background:rgba(249,249,249,0.06);
+    border:1px dashed var(--line);
+    border-radius:14px;
+    padding:16px 18px;
+    color:var(--text);
+  }
+  .usebullets{
+    margin-top:22px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .usebullets span{
+    font-family:'Onest', sans-serif;
+    font-weight:600;
+    font-size:12.5px;
+    background:transparent;
+    border:1.5px solid var(--lake);
+    padding:8px 14px;
+    border-radius:999px;
+    color:var(--seasalt);
+  }
+
+  /* ---------- leer audiencia list ---------- */
+  .audlist{
+    margin-top:36px;
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .audlist li{
+    list-style:none;
+    display:flex;
+    gap:20px;
+    padding:22px 0;
+    border-top:1px solid var(--line);
+    align-items:flex-start;
+  }
+  .audlist .num{
+    font-family:'Schibsted Grotesk', sans-serif;
+    font-weight:800;
+    font-size:16px;
+    color:var(--dark);
+    width:38px;
+    height:38px;
+    flex-shrink:0;
+    background:var(--pink);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .audlist h4{
+    font-family:'Schibsted Grotesk', sans-serif;
+    font-weight:700;
+    font-size:16.5px;
+    color:var(--seasalt);
+  }
+  .audlist p{
+    margin-top:6px;
+    font-size:14.5px;
+    color:var(--text-dim);
+  }
+
+  /* ---------- closing ---------- */
+  .closing{
+    padding:110px 0 60px;
+    border-top:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .closing h2{
+    font-size:clamp(26px,3.4vw,36px);
+    color:var(--seasalt);
+  }
+  .checklist{
+    margin-top:30px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .checkitem{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    background:rgba(249,249,249,0.05);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:14.5px;
+    color:var(--text);
+  }
+  .checkitem .box{
+    width:20px;height:20px;
+    border:1.5px solid var(--pistachio);
+    border-radius:6px;
+    flex-shrink:0;
+    margin-top:1px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--pistachio);
+    font-size:13px;
+    font-weight:700;
+  }
+  .rules{
+    margin-top:50px;
+    background:var(--seasalt);
+    border-radius:28px;
+    padding:32px;
+    color:var(--ink);
+  }
+  @media (max-width:600px){ .rules{padding:22px;} }
+  .rules .lbl{
+    display:inline-flex;
+    background:var(--pink);
+    color:var(--dark);
+    font-family:'Onest', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    padding:6px 14px;
+    border-radius:999px;
+  }
+  .rules ol{
+    margin:18px 0 0;
+    padding-left:20px;
+  }
+  .rules li{
+    padding:11px 0;
+    font-size:15px;
+    border-top:1px solid rgba(1,33,61,0.1);
+  }
+  .rules li:first-child{border-top:none;}
+  .rules li::marker{
+    font-weight:700;
+    color:var(--lapis);
+  }
+
+  .glossary{margin-top:50px;}
+  .glossary .lbl{
+    font-family:'Onest', sans-serif;
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--text-dim);
+  }
+  .glossgrid{
+    margin-top:18px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px 28px;
+  }
+  @media (max-width:600px){ .glossgrid{grid-template-columns:1fr;} }
+  .glossitem dt{
+    font-family:'Schibsted Grotesk', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--seasalt);
+  }
+  .glossitem dd{
+    margin:4px 0 0;
+    font-size:14px;
+    color:var(--text-dim);
+  }
+
+  footer{
+    padding:50px 28px 60px;
+    text-align:center;
+    color:rgba(249,249,249,0.4);
+    font-size:13px;
+  }
+</style>
+</head>
+<body>
+
+<div class="navdots" id="navdots"></div>
+
+<section class="hero" id="hero">
+  <span class="frame frame-tr"></span>
+  <span class="frame frame-bl"></span>
+  <div class="wrap">
+    <span class="eyebrow">Onboarding RealUp · Comunicación</span>
+    <h1>Comunicar bien es llegar rápido a lo que importa.</h1>
+    <p class="sub">Este mini training salió de una llamada interna del equipo. Acá está organizado para que lo apliques desde tu primera semana.</p>
+    <a href="#s1" class="cta">Empezar →</a>
+
+    <div style="margin-top:56px;">
+      <div class="flowlabel">Así se mueve una buena comunicación</div>
+      <div class="flowbar">
+        <div class="seg inputs">INPUTS</div>
+        <div class="seg outputs">OUTPUTS</div>
+        <div class="seg insights">INSIGHTS</div>
+        <div class="seg decisions">DECISIONS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENDA ================= -->
+<section class="station" id="agenda">
+  <div class="wrap">
+    <span class="kicker reveal">Mini training</span>
+    <h2 class="reveal">Agenda</h2>
+    <p class="intro reveal">Cinco secciones, en este orden. Cada una construye sobre la anterior.</p>
+
+    <ul class="audlist reveal">
+      <li>
+        <span class="num">01</span>
+        <div>
+          <h4><a href="#s1" style="color:inherit; text-decoration:none;">Cómo comunico yo</a></h4>
+          <p>Un test rápido para identificar tu estilo natural.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <div>
+          <h4><a href="#s2" style="color:inherit; text-decoration:none;">Answer First vs. Answer Last</a></h4>
+          <p>Qué es cada uno, y cuándo usarlo.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <div>
+          <h4><a href="#s3" style="color:inherit; text-decoration:none;">Comunica hacia la derecha</a></h4>
+          <p>De inputs a decisiones, y su conexión directa con el punto anterior.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">04</span>
+        <div>
+          <h4><a href="#s4" style="color:inherit; text-decoration:none;">Síntesis</a></h4>
+          <p>Cómo cerrar una conversación larga con claridad.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">05</span>
+        <div>
+          <h4><a href="#s5" style="color:inherit; text-decoration:none;">Leer la audiencia</a></h4>
+          <p>El criterio que decide todo lo anterior.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= STATION 01 ================= -->
+<section class="station" id="s1">
+  <div class="stationnum">01</div>
+  <div class="wrap">
+    <span class="kicker reveal">Sección 01 de 05</span>
+    <h2 class="reveal">¿Cómo comunico yo?</h2>
+    <p class="intro reveal">No hay un estilo correcto. Hay un estilo que hay que saber usar en el momento correcto. Responde 5 preguntas y descubre el tuyo.</p>
+
+    <div class="quiz reveal" id="quiz">
+      <div id="quiz-body"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATION 02 ================= -->
+<section class="station alt" id="s2">
+  <div class="stationnum">02</div>
+  <div class="wrap">
+    <span class="kicker reveal">Sección 02 de 05</span>
+    <h2 class="reveal">Answer First vs. Answer Last</h2>
+    <p class="intro reveal">Son las dos formas de empezar una conversación. La diferencia está en qué va primero: la conclusión o el contexto.</p>
+
+    <div class="defrow reveal">
+      <div class="defcard af">
+        <span class="deflabel">Answer First</span>
+        <p>Empiezas por la conclusión. Das la respuesta, y si hace falta, el porqué después.</p>
+      </div>
+      <div class="defcard al">
+        <span class="deflabel">Answer Last</span>
+        <p>Empiezas por el contexto. Explicas el camino, y la conclusión llega al final.</p>
+      </div>
+    </div>
+
+    <div class="subhead reveal">Cuándo usar cada uno</div>
+    <p class="leadin reveal">Answer First es el default en comunicación interna. Con clientes, depende de tres cosas.</p>
+
+    <div class="cardgrid reveal">
+      <div class="card">
+        <span class="tag">1 · Persona</span>
+        <h3>¿Qué prefiere?</h3>
+        <p>Algunas personas quieren la conclusión primero. Otras necesitan el camino completo antes. Si no sabes cuál es, pregúntale.</p>
+      </div>
+      <div class="card">
+        <span class="tag">2 · Situación</span>
+        <h3>¿Primera vez o ya lo conoce?</h3>
+        <p>La primera vez que un cliente ve el Excel de una campaña, explica cada columna antes del número. En la siguiente reunión, ya puedes ir directo.</p>
+      </div>
+      <div class="card">
+        <span class="tag">3 · Objetivo</span>
+        <h3>¿Qué necesitas lograr?</h3>
+        <p>Si necesitas construir confianza en cómo trabajas, o resolver un problema, da el contexto antes. Un answer first ahí puede sonar brusco o dejar a la persona perdida.</p>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <span class="lbl">Si no sabes cuál usar</span>
+      Pregunta directo: "¿Quieres la respuesta corta o te doy el contexto primero?"
+    </div>
+
+    <div class="rulebox reveal">
+      <span class="lbl">Regla en RealUp</span>
+      Comunicación interna: Answer First por defecto. Comunicación con cliente: flexible, según la persona y la situación.
+    </div>
+
+    <a href="#s3" class="bridge reveal">Esto conecta directo con cómo comunicas la información →</a>
+  </div>
+</section>
+
+<!-- ================= STATION 03 ================= -->
+<section class="station" id="s3">
+  <div class="stationnum">03</div>
+  <div class="wrap">
+    <span class="kicker reveal">Sección 03 de 05</span>
+    <h2 class="reveal">Comunica hacia la derecha</h2>
+    <p class="intro reveal">Hay cuatro formas de comunicar la misma información. Entre más a la derecha, más valor tiene para quien te escucha.</p>
+
+    <div class="bigidea reveal">
+      <span class="lbl">La conexión con Answer First y Answer Last</span>
+      <p>Answer First es, en el fondo, comunicar empezando por el insight o la decisión: la parte derecha del flujo. Answer Last es empezar por los inputs y los outputs, y llegar al insight o la decisión al final.</p>
+
+      <div class="connectrow">
+        <div class="connectlabel">Answer First empieza aquí</div>
+        <div class="flowbar mini">
+          <div class="seg dim" style="background:var(--lake)">INPUTS</div>
+          <div class="seg dim" style="background:var(--lapis)">OUTPUTS</div>
+          <div class="seg" style="background:var(--tangerine); color:var(--dark)">INSIGHTS</div>
+          <div class="seg" style="background:var(--pink); color:var(--dark)">DECISIONS</div>
+        </div>
+      </div>
+      <div class="connectrow">
+        <div class="connectlabel">Answer Last empieza aquí, y termina en lo mismo</div>
+        <div class="flowbar mini">
+          <div class="seg" style="background:var(--lake); color:var(--seasalt)">INPUTS</div>
+          <div class="seg" style="background:var(--lapis); color:var(--seasalt)">OUTPUTS</div>
+          <div class="seg dim" style="background:var(--tangerine)">INSIGHTS</div>
+          <div class="seg dim" style="background:var(--pink)">DECISIONS</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subhead reveal" style="margin-top:44px;">Las cuatro etapas</div>
+
+    <div class="flowdiagram reveal">
+      <div class="flowstage" style="--stage-bg:var(--lake); --stage-text:var(--seasalt)">
+        <div class="name">Inputs</div>
+        <p>Datos sin procesar.</p>
+      </div>
+      <div class="flowstage" style="--stage-bg:var(--lapis); --stage-text:var(--seasalt)">
+        <div class="name">Outputs</div>
+        <p>Los datos organizados en una estructura.</p>
+      </div>
+      <div class="flowstage" style="--stage-bg:var(--tangerine); --stage-text:var(--dark)">
+        <div class="name">Insights</div>
+        <p>Qué significan esos datos. El "so what".</p>
+      </div>
+      <div class="flowstage" style="--stage-bg:var(--pink); --stage-text:var(--dark)">
+        <div class="name">Decisions</div>
+        <p>Qué hacer con eso. El "what next".</p>
+      </div>
+    </div>
+
+    <div class="trackwrap reveal">
+      <div class="tracktitle">Ejemplo · Finanzas</div>
+      <div class="flowdiagram">
+        <div class="flowstage" style="--stage-bg:var(--lake); --stage-text:var(--seasalt)"><div class="name">Inputs</div><p>Excel con todos los costos de octubre.</p></div>
+        <div class="flowstage" style="--stage-bg:var(--lapis); --stage-text:var(--seasalt)"><div class="name">Outputs</div><p>El mismo Excel organizado en un P&amp;L.</p></div>
+        <div class="flowstage" style="--stage-bg:var(--tangerine); --stage-text:var(--dark)"><div class="name">Insights</div><p>Ingresos +20%. Costos +40%. El EBITDA cayó 20%.</p></div>
+        <div class="flowstage" style="--stage-bg:var(--pink); --stage-text:var(--dark)"><div class="name">Decisions</div><p>Política de costos más estricta, o más inversión en marketing por su retorno de 3 a 1.</p></div>
+      </div>
+    </div>
+
+    <div class="trackwrap reveal">
+      <div class="tracktitle">Ejemplo · Operaciones</div>
+      <div class="flowdiagram">
+        <div class="flowstage" style="--stage-bg:var(--lake); --stage-text:var(--seasalt)"><div class="name">Inputs</div><p>Excel con cada perfil que ha posteado en la campaña.</p></div>
+        <div class="flowstage" style="--stage-bg:var(--lapis); --stage-text:var(--seasalt)"><div class="name">Outputs</div><p>Columna con el porcentaje de avance: 60 de 100.</p></div>
+        <div class="flowstage" style="--stage-bg:var(--tangerine); --stage-text:var(--dark)"><div class="name">Insights</div><p>Vamos en 60% porque se están atrasando las aprobaciones de perfiles.</p></div>
+        <div class="flowstage" style="--stage-bg:var(--pink); --stage-text:var(--dark)"><div class="name">Decisions</div><p>Pedir 120 perfiles cuando el cliente pide 100, o agendar 15 minutos con el cliente para iterar más rápido.</p></div>
+      </div>
+    </div>
+
+    <div class="compare reveal">
+      <div class="box junior">
+        <span class="lbl">Recién empieza</span>
+        <h4>Comunica con inputs y outputs</h4>
+      </div>
+      <div class="arrow">→</div>
+      <div class="box senior">
+        <span class="lbl">Senior</span>
+        <h4>Comunica con insights y decisiones</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATION 04 ================= -->
+<section class="station alt" id="s4">
+  <div class="stationnum">04</div>
+  <div class="wrap">
+    <span class="kicker reveal">Sección 04 de 05</span>
+    <h2 class="reveal">Síntesis</h2>
+    <p class="intro reveal">Al cerrar una reunión larga, o después de dar contexto, resume en pocas frases. Le facilitas al cerebro de la otra persona quedarse con lo importante.</p>
+
+    <div class="formula reveal">Fórmula: "Lo que hablamos fue esto. Los próximos pasos son esto."</div>
+
+    <div class="beforeafter reveal">
+      <div class="ba-box before">
+        <span class="lbl">Sin síntesis</span>
+        El cliente termina la reunión con diez minutos de contexto sobre el Excel, los perfiles, las aprobaciones y los tiempos. Tiene toda la información, pero no tiene claro qué sigue.
+      </div>
+      <div class="ba-box after">
+        <span class="lbl">Con mini síntesis</span>
+        "Resumen rápido: vamos en 60 de 100 posteos. El cuello de botella es la aprobación de perfiles. La propuesta es una reunión de 15 minutos para iterar más rápido."
+      </div>
+    </div>
+
+    <div class="usebullets reveal">
+      <span>Reuniones largas</span>
+      <span>Pitches de 30 o 60 min</span>
+      <span>Conversaciones con varios temas</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATION 05 ================= -->
+<section class="station" id="s5">
+  <div class="stationnum">05</div>
+  <div class="wrap">
+    <span class="kicker reveal">Sección 05 de 05</span>
+    <h2 class="reveal">Leer la audiencia</h2>
+    <p class="intro reveal">Antes de aplicar cualquier regla de esta guía, necesitas leer a la persona que tienes al frente.</p>
+
+    <ul class="audlist reveal">
+      <li>
+        <span class="num">01</span>
+        <div>
+          <h4>Pregunta directo</h4>
+          <p>La forma más simple de saber qué prefiere alguien es preguntarle: respuesta corta o contexto primero.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <div>
+          <h4>Observa los primeros minutos</h4>
+          <p>Si la persona da respuestas cortas y directas, sigue ese patrón. Si da contexto antes de concluir, dale espacio para eso.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <div>
+          <h4>Primera reunión vs. las siguientes</h4>
+          <p>La primera vez que un cliente ve un proceso, necesita más contexto. Después, puedes ir más directo.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">04</span>
+        <div>
+          <h4>El objetivo pesa tanto como la persona</h4>
+          <p>Si necesitas construir confianza en cómo trabajas, el contexto ayuda. Si solo necesitas informar, ve directo.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CLOSING ================= -->
+<section class="closing" id="closing">
+  <span class="frame frame-bl" style="bottom:-180px; left:-140px;"></span>
+  <div class="wrap">
+    <span class="kicker reveal">Antes de tu próxima reunión</span>
+    <h2 class="reveal" style="margin-top:14px;">Checklist rápido</h2>
+
+    <div class="checklist reveal">
+      <div class="checkitem"><span class="box">✓</span> ¿Ya conozco a esta persona o es la primera vez?</div>
+      <div class="checkitem"><span class="box">✓</span> ¿Es comunicación interna o con cliente?</div>
+      <div class="checkitem"><span class="box">✓</span> ¿Necesito construir confianza en el proceso, o solo dar la respuesta?</div>
+      <div class="checkitem"><span class="box">✓</span> ¿Estoy en inputs, outputs, insights o decisiones? ¿Puedo moverme más a la derecha?</div>
+      <div class="checkitem"><span class="box">✓</span> ¿Puedo cerrar con una mini síntesis?</div>
+    </div>
+
+    <div class="rules reveal">
+      <span class="lbl">Reglas oficiales de RealUp</span>
+      <ol>
+        <li>Comunicación interna: Answer First por defecto.</li>
+        <li>Comunicación con cliente: flexible, según la persona y la situación.</li>
+        <li>Muévete hacia la derecha: de inputs a decisiones.</li>
+        <li>Cierra reuniones largas con una mini síntesis.</li>
+        <li>Si no sabes qué prefiere la otra persona, pregúntale.</li>
+      </ol>
+    </div>
+
+    <div class="glossary reveal">
+      <span class="lbl">Glosario</span>
+      <dl class="glossgrid">
+        <div class="glossitem">
+          <dt>Answer First</dt>
+          <dd>Dar la conclusión antes del contexto.</dd>
+        </div>
+        <div class="glossitem">
+          <dt>Answer Last</dt>
+          <dd>Dar el contexto antes de la conclusión.</dd>
+        </div>
+        <div class="glossitem">
+          <dt>So what</dt>
+          <dd>Qué significa un dato para el negocio.</dd>
+        </div>
+        <div class="glossitem">
+          <dt>What next</dt>
+          <dd>Qué se debe hacer con ese insight.</dd>
+        </div>
+        <div class="glossitem">
+          <dt>Mini síntesis</dt>
+          <dd>Resumen corto de lo discutido y los próximos pasos.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Basado en el training interno del 28 de noviembre liderado por Leo.
+</footer>
+
+<script>
+(function(){
+  // ---------- reveal on scroll ----------
+  var reveals = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  reveals.forEach(function(el){ io.observe(el); });
+
+  // ---------- nav dots ----------
+  var sections = [
+    {id:'hero', label:'Inicio'},
+    {id:'agenda', label:'Agenda'},
+    {id:'s1', label:'01'},
+    {id:'s2', label:'02'},
+    {id:'s3', label:'03'},
+    {id:'s4', label:'04'},
+    {id:'s5', label:'05'},
+    {id:'closing', label:'Cierre'}
+  ];
+  var navdots = document.getElementById('navdots');
+  sections.forEach(function(s){
+    var btn = document.createElement('button');
+    btn.setAttribute('aria-label', s.label);
+    btn.setAttribute('data-target', s.id);
+    btn.addEventListener('click', function(){
+      document.getElementById(s.id).scrollIntoView({behavior:'smooth'});
+    });
+    navdots.appendChild(btn);
+  });
+  var dotButtons = navdots.querySelectorAll('button');
+  var navIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var idx = sections.findIndex(function(s){ return s.id === e.target.id; });
+      if(e.isIntersecting && idx > -1){
+        dotButtons.forEach(function(b){ b.classList.remove('active'); });
+        dotButtons[idx].classList.add('active');
+      }
+    });
+  }, {threshold:0.5});
+  sections.forEach(function(s){
+    var el = document.getElementById(s.id);
+    if(el) navIo.observe(el);
+  });
+
+  // ---------- quiz ----------
+  var questions = [
+    {
+      text: "Te preguntan algo en una reunión interna. ¿Qué haces primero?",
+      options: [
+        {label:"Doy la respuesta y después explico por qué.", type:"AF"},
+        {label:"Explico cómo llegué a la respuesta y después la doy.", type:"AL"}
+      ]
+    },
+    {
+      text: "Un cliente ve por primera vez el Excel de una campaña. ¿Cómo lo explicas?",
+      options: [
+        {label:"Voy directo al número: vamos en 60 de 100.", type:"AF"},
+        {label:"Explico cada columna antes de mostrar el número.", type:"AL"}
+      ]
+    },
+    {
+      text: "Estás resolviendo un problema complicado con un cliente. ¿Cómo comunicas?",
+      options: [
+        {label:"Doy la solución de una vez.", type:"AF"},
+        {label:"Doy contexto primero, para que la solución tenga sentido.", type:"AL"}
+      ]
+    },
+    {
+      text: "Vas a titular una lámina de una presentación. ¿Qué título prefieres?",
+      options: [
+        {label:'"Story ya ganó, ahora necesita X."', type:"AF"},
+        {label:'"Análisis de social media: insights y oportunidades."', type:"AL"}
+      ]
+    },
+    {
+      text: "Alguien te va a contar algo largo. ¿Qué necesitas para entender rápido?",
+      options: [
+        {label:"Que me den la conclusión primero.", type:"AF"},
+        {label:"Que me den el contexto antes de la conclusión.", type:"AL"}
+      ]
+    }
+  ];
+
+  var current = 0;
+  var scores = {AF:0, AL:0};
+  var quizBody = document.getElementById('quiz-body');
+
+  function renderQuestion(){
+    var q = questions[current];
+    var pct = (current / questions.length) * 100;
+    var html = ''
+      + '<div class="quiz-progress">'
+      +   '<span class="count">Pregunta ' + (current+1) + ' de ' + questions.length + '</span>'
+      +   '<div class="track"><div class="fill" style="width:' + pct + '%"></div></div>'
+      + '</div>'
+      + '<div class="q-text">' + q.text + '</div>'
+      + '<div class="q-options">'
+      + q.options.map(function(opt){
+          return '<button class="q-option" data-type="' + opt.type + '">' + opt.label + '</button>';
+        }).join('')
+      + '</div>';
+    quizBody.innerHTML = html;
+
+    var buttons = quizBody.querySelectorAll('.q-option');
+    buttons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        scores[btn.getAttribute('data-type')]++;
+        current++;
+        if(current < questions.length){
+          renderQuestion();
+        } else {
+          renderResult();
+        }
+      });
+    });
+  }
+
+  function renderResult(){
+    var af = scores.AF, al = scores.AL;
+    var profile;
+    if(af >= 4){
+      profile = {
+        title: "Tu estilo natural: Answer First",
+        body: "Te sientes cómodo dando la conclusión primero. Es un buen default para comunicación interna.",
+        challenge: "<b>Reto:</b> cuando alguien ve algo por primera vez, o estás resolviendo un problema difícil, frena. Da el contexto antes de la respuesta."
+      };
+    } else if(al >= 4){
+      profile = {
+        title: "Tu estilo natural: Answer Last",
+        body: "Te sientes cómodo construyendo el contexto antes de llegar a la conclusión. Funciona bien en primeras reuniones y al explicar procesos.",
+        challenge: "<b>Reto:</b> en comunicación interna, y con personas que ya conocen el tema, ve directo a la respuesta. Guarda el contexto para después, si hace falta."
+      };
+    } else {
+      profile = {
+        title: "Tu estilo: mixto",
+        body: "Usas los dos, dependiendo del momento. Es una buena base para trabajar sobre ella.",
+        challenge: "<b>Reto:</b> hazlo a propósito, no por instinto. Antes de comunicar, pregúntate: ¿esta persona y esta situación piden respuesta primero o contexto primero?"
+      };
+    }
+
+    quizBody.innerHTML = ''
+      + '<div class="result show">'
+      +   '<span class="tag">Resultado</span>'
+      +   '<h3>' + profile.title + '</h3>'
+      +   '<p>' + profile.body + '</p>'
+      +   '<div class="challenge">' + profile.challenge + '</div>'
+      +   '<button class="retry" id="retry-btn">Volver a intentar</button>'
+      + '</div>';
+
+    document.getElementById('retry-btn').addEventListener('click', function(){
+      current = 0;
+      scores = {AF:0, AL:0};
+      renderQuestion();
+    });
+  }
+
+  renderQuestion();
+})();
+</script>
+
+</body>
+</html>
